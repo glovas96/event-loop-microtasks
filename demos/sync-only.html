@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 sync</title>
+    <link rel="stylesheet" href="../common/hub.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="hub.html">← назад</a></p>
+      <h1>Только синхронный код</h1>
+      <p class="hint">Базовая линия — всё подряд в одном ходе.</p>
+      <p class="expected">ожидаемо: A, B, C</p>
+      <button type="button" id="run">ещё раз</button>
+      <ol class="log-list" id="log" aria-live="polite"></ol>
+    </div>
+    <script>
+      const logEl = document.getElementById('log');
+      function run() {
+        logEl.textContent = '';
+        const say = (ch) => {
+          console.log(ch);
+          const li = document.createElement('li');
+          li.textContent = ch;
+          logEl.appendChild(li);
+        };
+        say('A');
+        say('B');
+        say('C');
+      }
+      document.getElementById('run').addEventListener('click', run);
+      run();
+    </script>
+  </body>
+</html>

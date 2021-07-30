@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>04 microtask queue</title>
+    <link rel="stylesheet" href="../common/hub.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="hub.html">← назад</a></p>
+      <h1>queueMicrotask, Promise, setTimeout</h1>
+      <p class="expected">ожидаемо: sync, micro, promise, timeout</p>
+      <button type="button" id="run">ещё раз</button>
+      <ol class="log-list" id="log" aria-live="polite"></ol>
+    </div>
+    <script>
+      const logEl = document.getElementById('log');
+      function say(ch) {
+        console.log(ch);
+        const li = document.createElement('li');
+        li.textContent = ch;
+        logEl.appendChild(li);
+      }
+      function run() {
+        logEl.textContent = '';
+        say('sync');
+        setTimeout(() => say('timeout'), 0);
+        queueMicrotask(() => say('micro'));
+        Promise.resolve().then(() => say('promise'));
+      }
+      document.getElementById('run').addEventListener('click', run);
+      run();
+    </script>
+  </body>
+</html>
