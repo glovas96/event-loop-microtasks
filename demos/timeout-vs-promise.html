@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>02 timeout vs promise</title>
+    <link rel="stylesheet" href="../common/hub.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="hub.html">← назад</a></p>
+      <h1>setTimeout(0) и Promise.then</h1>
+      <p class="expected">ожидаемо: A, D, C, B</p>
+      <button type="button" id="run">ещё раз</button>
+      <ol class="log-list" id="log" aria-live="polite"></ol>
+    </div>
+    <script>
+      const logEl = document.getElementById('log');
+      function say(ch) {
+        console.log(ch);
+        const li = document.createElement('li');
+        li.textContent = ch;
+        logEl.appendChild(li);
+      }
+      function run() {
+        logEl.textContent = '';
+        say('A');
+        setTimeout(() => say('B'), 0);
+        Promise.resolve().then(() => say('C'));
+        say('D');
+      }
+      document.getElementById('run').addEventListener('click', run);
+      run();
+    </script>
+  </body>
+</html>
