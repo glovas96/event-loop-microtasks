@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>06 click</title>
+    <link rel="stylesheet" href="../common/hub.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="hub.html">← назад</a></p>
+      <h1>Обработчик клика</h1>
+      <p class="hint">
+        Внутри обработчика: sync, then, setTimeout. Между кликами очереди обнуляются — каждый клик отдельный
+        сценарий.
+      </p>
+      <p class="expected">в консоли при клике: handler-start, handler-end, promise, timeout</p>
+      <button type="button" id="demo">кликни</button>
+      <ol class="log-list" id="log" aria-live="polite"></ol>
+    </div>
+    <script>
+      const logEl = document.getElementById('log');
+      function say(ch) {
+        console.log(ch);
+        const li = document.createElement('li');
+        li.textContent = ch;
+        logEl.appendChild(li);
+      }
+      document.getElementById('demo').addEventListener('click', () => {
+        const block = document.createElement('li');
+        block.textContent = '— click —';
+        block.style.listStyle = 'none';
+        block.style.marginTop = '0.5rem';
+        block.style.color = '#57606a';
+        logEl.appendChild(block);
+        say('handler-start');
+        setTimeout(() => say('timeout'), 0);
+        Promise.resolve().then(() => say('promise'));
+        say('handler-end');
+      });
+    </script>
+  </body>
+</html>

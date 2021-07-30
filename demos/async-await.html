@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>05 async await</title>
+    <link rel="stylesheet" href="../common/hub.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="hub.html">← назад</a></p>
+      <h1>async / await</h1>
+      <p class="expected">ожидаемо: start, sync, after await</p>
+      <button type="button" id="run">ещё раз</button>
+      <ol class="log-list" id="log" aria-live="polite"></ol>
+    </div>
+    <script>
+      const logEl = document.getElementById('log');
+      function say(ch) {
+        console.log(ch);
+        const li = document.createElement('li');
+        li.textContent = ch;
+        logEl.appendChild(li);
+      }
+      async function task() {
+        say('start');
+        await null;
+        say('after await');
+      }
+      function run() {
+        logEl.textContent = '';
+        task();
+        say('sync');
+      }
+      document.getElementById('run').addEventListener('click', run);
+      run();
+    </script>
+  </body>
+</html>
